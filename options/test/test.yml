@@ -1,0 +1,31 @@
+name: STRCFuse_A3_Full_65k
+model_type: VideoFusionModel
+scale: 1
+num_gpu: 1
+manual_seed: 0
+is_train: false
+
+datasets:
+  test:
+    type: VideoFusionDataset
+    num_frame: 8
+    phase: test
+    color: gray
+    io_backend:
+      type: disk
+
+network_g:
+  type: STRCFuseNetLite
+  in_channels: 1
+  base_channels: 20
+  depths: [2, 2, 2]
+  temporal_kernel_size: 3
+  use_cross_modal_interaction: true
+  use_temporal_attention: true
+  use_residual_prediction: true
+  return_feats: true
+  contrast_feat_dim: 128
+
+path:
+  pretrain_network_g: checkpoints/Best.pth
+  strict_load_g: true

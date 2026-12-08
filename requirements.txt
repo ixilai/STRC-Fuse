@@ -1,0 +1,5 @@
+# Install the PyTorch build appropriate for your CUDA/CPU environment first if needed.
+torch>=2.0
+numpy>=1.23
+opencv-python>=4.8
+PyYAML>=6.0

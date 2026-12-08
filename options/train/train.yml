@@ -1,0 +1,124 @@
+name: STRCFuse_Video_8F_Lite
+model_type: VideoFusionModel
+scale: 1
+num_gpu: 1
+manual_seed: 0
+
+datasets:
+  train:
+    name: VideoTrain
+    type: VideoFusionDataset
+    dataroot_ir: data/train/ir
+    dataroot_vi: data/train/vi
+    dataroot_gt1: data/train/ir
+    dataroot_gt2: data/train/vi
+    num_frame: 8
+    phase: train
+    crop_size: 256
+    use_flip: true
+    use_rot: true
+    color: gray
+    io_backend:
+      type: disk
+    batch_size_per_gpu: 8
+    num_worker_per_gpu: 8
+    dataset_enlarge_ratio: 1
+    prefetch_mode: ~
+
+  val:
+    name: VideoVal
+    type: VideoFusionDataset
+    dataroot_ir: data/val/ir
+    dataroot_vi: data/val/vi
+    dataroot_gt1: data/val/ir
+    dataroot_gt2: data/val/vi
+    num_frame: 8
+    phase: val
+    color: gray
+    io_backend:
+      type: disk
+
+network_g:
+  type: STRCFuseNetLite
+  in_channels: 1
+  base_channels: 20
+  depths: [2, 2, 2]
+  temporal_kernel_size: 3
+  use_cross_modal_interaction: true
+  use_temporal_attention: true
+  use_residual_prediction: true
+  return_feats: true
+  contrast_feat_dim: 128
+
+path:
+  pretrain_network_g: ~
+  strict_load_g: true
+  resume_state: ~
+
+train:
+  optim_g:
+    type: Adam
+    lr: 2.0e-4
+    weight_decay: 1.0e-4
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: MultiStepLR
+    milestones: [30000,45000]
+    gamma: 0.5
+
+  total_iter: 100000
+  warmup_iter: -1
+  lambda_contrast: 1.0
+
+  # contrastive curriculum learning
+  contrast_warmup_iter: 5000
+  tec_start_iter: 5000
+  c4_start_iter: 10000
+  hn_start_iter: 20000
+  contrast_ramp_iter: 10000
+
+  losses:
+    pixel_opt:
+      type: FusionBaseLoss
+      int_weight: 2.0
+      consist_weight: 1.0
+      ssim_weight: 5.0
+      ssim_ir_weight: 1.0
+      ir_compose: 0.5
+      color_weight: 100.0
+      grad_weight: 2.0
+    contrast_opt:
+      type: STRCContrastiveLoss
+      in_dim: 128
+      token_dim: 128
+      grid_size: 8
+      temperature: 0.1
+      topk_hard: 16
+      local_radius: 2.0
+      dist_penalty: 0.2
+      conf_thresh: 0.2
+      margin_thresh: 0.05
+      gamma_spa: 0.2
+      gamma_tem: 0.2
+      gamma_mod: 0.2
+      lambda_tec: 0.1
+      lambda_c4: 0.1
+      lambda_hn: 0.05
+      lambda_reg: 0.01
+      lambda_mask_div: 0.1
+      lambda_mask_ent: 0.0
+      mask_prior_sigma: 0.25
+
+val:
+  val_freq: 1000
+  save_img: true
+
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 5000
+  use_tb_logger: true
+
+dist_params:
+  backend: nccl
+  port: 29500
