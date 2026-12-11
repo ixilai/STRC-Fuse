@@ -24,11 +24,13 @@ STRC-Fuse learns from regions that match in both directions across frames. Only 
 
 **Player outlines at the crossing** · `photo-0310-53`
 
-Follow the gray-shirted player’s arm as he crosses in front. The left panel locates the player in the scene. The center and right panels show the same boxed region at the same instant with VideoFusion and STRC-Fuse.
+Follow the gray-shirted player’s arm as he crosses in front. Both close-ups show the boxed region at the same instant.
 
-[![Starting at 2.93 seconds: full STRC-Fuse scene, VideoFusion close-up, and STRC-Fuse close-up. All three views are synchronized.](assets/readme/comparison.webp)](assets/video/photo-0310-53.mp4)
+[![Synchronized views beginning at 2.93 seconds: full scene, VideoFusion crop and STRC-Fuse crop. Open the interactive player to change methods.](assets/readme/comparison.webp)](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion)
 
-[▶ Play the 10-second video](assets/video/photo-0310-53.mp4) · [Download the interactive comparison (ZIP)](assets/readme/interactive-demo.zip?raw=1). Open `STRC-Fuse.html` to switch between TemCoCo, VideoFusion and MAVFusion.
+**[Open interactive player ↗](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion)** &nbsp;·&nbsp; [TemCoCo](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#temcoco) · [VideoFusion](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion) · [MAVFusion](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#mavfusion)
+
+[▶ Play the full video](assets/video/photo-0310-53.mp4) · [Download the offline demo (ZIP)](assets/readme/interactive-demo.zip?raw=1)
 
 <a name="paper-figures"></a>
 

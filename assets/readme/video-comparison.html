@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Player outlines at the crossing · STRC-Fuse</title><style>*{box-sizing:border-box}body{margin:0;background:#fbf8f1;color:#412f26;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1070px;margin:clamp(8px,4vh,45px) auto;padding:clamp(14px,4vw,44px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #dfcec0;padding-bottom:11px}header strong{font-size:18px}a{color:#87452d;text-underline-offset:3px;font-size:14px}h1{margin:23px 0 14px;font-size:clamp(28px,4vw,43px);letter-spacing:-.045em;line-height:1.1}.movie{background:#fffbf4;border:1px solid #dfcabc;border-radius:8px;padding:clamp(10px,2vw,18px)}[hidden]{display:none!important}video{width:100%;display:block}.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-bottom:13px}.guideline{font-size:14px;margin:0}.meta small,time{font:12px/1.4 ui-monospace,Consolas,monospace;color:#705848}.court{display:grid;grid-template-columns:minmax(0,1.336fr) repeat(2,minmax(0,1.686fr));gap:8px;align-items:start}figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;border-radius:4px;outline:1px solid #cebba9;outline-offset:-1px}.ours canvas{outline:2px solid #ad563c;outline-offset:-2px}figcaption{font-size:13px;margin-top:4px;font-weight:600}.ours figcaption{color:#913f29}.choose{margin:15px 0 10px;padding:0;border:0;display:flex;flex-wrap:wrap;gap:5px}.choose legend{font-size:13px;font-weight:600;margin-bottom:4px}.choose label{position:relative}.choose input{position:absolute;opacity:0;inset:0;width:100%;margin:0;cursor:pointer}.choose span{display:block;padding:5px 11px;border-radius:5px;border:1px solid #d6bdab;color:#684935;font-size:13px}.choose input:checked+span{background:#804631;border-color:#804631;color:#fff}.choose input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,a:focus-visible{outline:3px solid #d79648;outline-offset:2px}.transport{display:flex;align-items:center;gap:12px;padding-top:11px;border-top:1px solid #e6d7c9}.play{background:#804631;color:#fff;border:0;border-radius:5px;padding:6px 9px;min-width:75px;cursor:pointer;font:600 13px/1.45 Arial,sans-serif}.seek{min-width:0;flex:1;accent-color:#a55437}time{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){main{margin:0 auto}.court{gap:4px}figcaption{font-size:10px}.transport{gap:7px}.guideline{font-size:13px}.choose span{padding:5px 8px}h1{margin:18px 0 12px}}
+</style></head>
+<body><main><header><strong>STRC-Fuse</strong><a href="https://github.com/ixilai/STRC-Fuse#video-comparison">GitHub repository ↗</a></header><h1>Player outlines at the crossing</h1><div class="movie courtside" data-start="2.934"><video aria-label="Player outlines at the crossing" controls="" playsinline="" preload="auto" src="../video/photo-0310-53.mp4"></video><div class="enhanced" hidden=""><div class="meta"><p class="guideline">Follow the gray-shirted player’s arm as he crosses in front. Both close-ups show the boxed region.</p><small>photo-0310-53</small></div><div class="court"><figure class=""><canvas aria-label="Scene from STRC-Fuse" data-rect="33,173,521,390" data-region="scene" height="390" width="521"></canvas><figcaption>Scene from STRC-Fuse</figcaption></figure><figure class=""><canvas aria-label="VideoFusion" data-rect="927,166,317,188" data-region="baseline" height="188" width="317"></canvas><figcaption>VideoFusion</figcaption></figure><figure class="ours"><canvas aria-label="STRC-Fuse (ours)" data-rect="927,418,317,188" data-region="ours" height="188" width="317"></canvas><figcaption>STRC-Fuse (ours)</figcaption></figure></div><fieldset class="choose"><legend>Compare STRC-Fuse with</legend><label><input data-rect="586,166,317,188" name="baseline" type="radio" value="temcoco"/><span>TemCoCo</span></label><label><input checked="" data-rect="927,166,317,188" name="baseline" type="radio" value="videofusion"/><span>VideoFusion</span></label><label><input data-rect="586,418,317,188" name="baseline" type="radio" value="mavfusion"/><span>MAVFusion</span></label></fieldset><div class="transport"><button aria-label="Play video" class="play" type="button">▶ Play</button><input aria-label="Video time in seconds" class="seek" max="10" min="0" step=".01" type="range" value="0"/><time>0:00 / 0:10</time></div></div></div></main><script>for (const movie of document.querySelectorAll('.movie')) {
+  const video = movie.querySelector('video'), enhanced = movie.querySelector('.enhanced');
+  const play = movie.querySelector('.play'), seek = movie.querySelector('.seek');
+  const radios = [...movie.querySelectorAll('input[name=baseline]')], time = movie.querySelector('time');
+  const panels = [...movie.querySelectorAll('canvas')].map(canvas => ({
+    canvas, ctx:canvas.getContext('2d'), rect:canvas.dataset.rect.split(',').map(Number)
+  }));
+  if (panels.some(p => !p.ctx)) continue;
+  function draw() {
+    if (video.readyState < 2) return;
+    for (const {canvas,ctx,rect} of panels) ctx.drawImage(video,...rect,0,0,canvas.width,canvas.height);
+    if (!video.seeking) seek.value = video.currentTime;
+    const stamp = n => '0:' + n.toFixed(2).padStart(5,'0');
+    time.textContent = stamp(video.currentTime) + ' / ' + stamp(video.duration);
+  }
+  let previewSet = false;
+  function enable() {
+    if (!previewSet && movie.dataset.start) {
+      previewSet = true;
+      video.addEventListener('seeked',enable,{once:true});
+      video.currentTime = Number(movie.dataset.start);
+      return;
+    }
+    draw();
+    seek.max = video.duration;
+    enhanced.hidden = false;
+    video.hidden = true;
+  }
+  function chooseMethod(radio, updateAddress) {
+    const base = panels.find(p => p.canvas.dataset.region === 'baseline');
+    radio.checked = true;
+    base.rect = radio.dataset.rect.split(',').map(Number);
+    const label = radio.nextElementSibling.textContent;
+    base.canvas.nextElementSibling.textContent = label;
+    base.canvas.setAttribute('aria-label', label);
+    draw();
+    if (updateAddress) history.replaceState(null, '', '#' + radio.value);
+  }
+  function followLink() {
+    const match = radios.find(radio => radio.value === location.hash.slice(1));
+    chooseMethod(match || radios.find(radio => radio.value === 'videofusion'), false);
+  }
+  radios.forEach(radio => radio.addEventListener('change', () => chooseMethod(radio, true)));
+  window.addEventListener('hashchange', followLink);
+  followLink();
+  let loop;
+  function tick() {
+    draw();
+    if (!video.paused && !video.ended) loop = requestAnimationFrame(tick);
+  }
+  play.addEventListener('click', async() => {
+    if (!video.paused) return video.pause();
+    if (video.ended) video.currentTime = 0;
+    try { await video.play(); } catch { video.hidden = false; enhanced.hidden = true; }
+  });
+  video.addEventListener('play',() => {
+    play.textContent='Ⅱ Pause'; play.setAttribute('aria-label','Pause video');
+    cancelAnimationFrame(loop); tick();
+  });
+  video.addEventListener('pause',() => {
+    play.textContent='▶ Play'; play.setAttribute('aria-label','Play video');
+    cancelAnimationFrame(loop); draw();
+  });
+  seek.addEventListener('input',() => {video.currentTime=Number(seek.value);});
+  video.addEventListener('seeked',draw);
+  video.addEventListener('loadeddata',enable);
+  if (video.readyState>=2) enable();
+}
+</script></body></html>
