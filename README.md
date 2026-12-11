@@ -24,9 +24,9 @@ STRC-Fuse learns from regions that match in both directions across frames. Only 
 
 **Player outlines at the crossing** · `photo-0310-53`
 
-Watch the gray-shirted player’s arm. The center panel cycles through **VideoFusion → TemCoCo → MAVFusion**, replaying the same moment for each. The right panel shows the synchronized STRC-Fuse crop.
+Follow the gray-shirted player’s arm as the crossing plays forward and back. The center panel slides between **VideoFusion**, **TemCoCo** and **MAVFusion**. The full scene and the STRC-Fuse crop stay synchronized throughout.
 
-![Three comparisons replay the same crossing, beginning at 2.93 seconds. Left: the boxed player in the full scene. Center: the labeled comparison method. Right: STRC-Fuse.](assets/readme/comparison-cycle.webp)
+![Continuous forward-and-back replay of the crossing, beginning at 2.93 seconds. Left: the boxed player in the full scene. Center: the labeled comparison method. Right: STRC-Fuse.](assets/readme/comparison-cycle.webp)
 
 <a name="paper-figures"></a>
 
