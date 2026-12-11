@@ -24,30 +24,9 @@ STRC-Fuse learns from regions that match in both directions across frames. Only 
 
 **Player outlines at the crossing** · `photo-0310-53`
 
-Select a method to compare the gray-shirted player’s arm as he crosses in front. The left panel shows the scene. The center and right panels show the same boxed region for the selected method and STRC-Fuse.
+Watch the gray-shirted player’s arm. The center panel cycles through **VideoFusion → TemCoCo → MAVFusion**, replaying the same moment for each. The right panel shows the synchronized STRC-Fuse crop.
 
-<details name="strc-crossing">
-<summary><strong>TemCoCo vs. STRC-Fuse</strong></summary>
-
-<img src="assets/readme/comparison-temcoco.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: TemCoCo crop. Right: STRC-Fuse crop.">
-
-</details>
-
-<details name="strc-crossing">
-<summary><strong>MAVFusion vs. STRC-Fuse</strong></summary>
-
-<img src="assets/readme/comparison-mavfusion.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: MAVFusion crop. Right: STRC-Fuse crop.">
-
-</details>
-
-<details name="strc-crossing" open>
-<summary><strong>VideoFusion vs. STRC-Fuse</strong></summary>
-
-<img src="assets/readme/comparison.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: VideoFusion crop. Right: STRC-Fuse crop.">
-
-</details>
-
-[▶ Play the full video](assets/video/photo-0310-53.mp4) · [Download the offline player (ZIP)](assets/readme/interactive-demo.zip?raw=1)
+![Three comparisons replay the same crossing, beginning at 2.93 seconds. Left: the boxed player in the full scene. Center: the labeled comparison method. Right: STRC-Fuse.](assets/readme/comparison-cycle.webp)
 
 <a name="paper-figures"></a>
 
