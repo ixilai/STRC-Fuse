@@ -1,47 +1,47 @@
-<p align="center">
-  <img src="assets/banner.png" width="100%" alt="STRC-Fuse. The two-arrow mark represents reciprocal matching. Across the illustrated frames, a check marks the accepted bird region and a cross marks the distractor.">
-</p>
-
-<h1 align="center">Correspondence-Conditioned Spatio-Temporal Regional Contrastive Learning for Infrared and Visible Video Fusion</h1>
+<h1 align="center"><img src="assets/readme/header.webp" width="100%" alt="STRC-Fuse — Correspondence-Conditioned Spatio-Temporal Regional Contrastive Learning for Infrared and Visible Video Fusion. Published at AAAI 2027. Across two frames, a reference bird matches its counterpart while a similar bird is rejected."></h1>
 
 <p align="center">
-  <strong>Xilai Li</strong><sup>∗</sup> · <strong>Haoyu Li</strong><sup>∗</sup> · <strong>Xiaosong Li</strong><sup>†</sup> · Yang Liu · Haishu Tan · Hongbin Wang<br>
-  <sub>∗ Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
+  Xilai Li<sup>*</sup> · Haoyu Li<sup>*</sup> · Yang Liu · Haishu Tan · Hongbin Wang · Xiaosong Li<sup>†</sup><br>
+  <sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
 </p>
 
 <p align="center">
-  <a href="#video-comparison">Video comparison</a> &nbsp;·&nbsp; <a href="#paper-figures">Paper figures</a> &nbsp;·&nbsp; <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#training">Training</a>
+  <a href="#video-comparison">Video</a> &nbsp;·&nbsp;
+  <a href="#learning-regional-correspondence">Method</a> &nbsp;·&nbsp;
+  <a href="#qualitative-results">Results</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="checkpoints/Best.pth">Weights</a> &nbsp;·&nbsp;
+  <a href="#training">Training</a>
 </p>
 
-Two regions can look alike while belonging to different parts of a scene. **STRC-Fuse** builds shared soft regions for the infrared and visible views, then checks whether a candidate region in a neighboring frame also matches back. During training, accepted relations supervise temporal consistency and compatibility with the two sources, while similar-looking competitors provide hard negatives. Only the fusion backbone runs at inference.
+STRC-Fuse learns from regions that match in both directions across frames. Only the fusion backbone runs at inference.
 
-<div align="center">
-<table align="center">
-  <thead>
-    <tr><th align="center">Parameters</th><th align="center">FLOPs per frame</th><th align="center">Throughput</th></tr>
-  </thead>
-  <tbody>
-    <tr><td align="center"><strong>0.313 M</strong></td><td align="center"><strong>37.896 G</strong></td><td align="center"><strong>92.75 FPS</strong></td></tr>
-  </tbody>
-</table>
-</div>
+![STRC-Fuse efficiency: 0.313 M parameters, 37.896 G FLOPs per frame and 92.75 FPS.](assets/readme/efficiency.webp)
+
+<sub>Paper, Table 4 · 480p video · fusion backbone at inference.</sub>
 
 ## Video comparison
 
-<a href="assets/video/photo-0310-53.mp4"><img src="assets/video/comparison-preview.gif" width="100%" alt="Left: full STRC-Fuse frame and a crop box. Right: that region at the same instant for TemCoCo, VideoFusion, MAVFusion and STRC-Fuse."></a>
+**Player outlines at the crossing** · `photo-0310-53`
 
-**[▶ Play the full 10-second comparison](assets/video/photo-0310-53.mp4)** · 720p · 30 fps playback · sequence `photo-0310-53`
+Follow the gray-shirted player’s arm as he crosses in front. The left panel locates the player in the scene. The center and right panels show the same boxed region at the same instant with VideoFusion and STRC-Fuse.
 
-## Paper figures
+[![Starting at 2.93 seconds: full STRC-Fuse scene, VideoFusion close-up, and STRC-Fuse close-up. All three views are synchronized.](assets/readme/comparison.webp)](assets/video/photo-0310-53.mp4)
 
-Select a panel to open the original paper figure as a full-resolution PDF.
+[▶ Play the 10-second video](assets/video/photo-0310-53.mp4) · [Download the interactive comparison (ZIP)](assets/readme/interactive-demo.zip?raw=1). Open `STRC-Fuse.html` to switch between TemCoCo, VideoFusion and MAVFusion.
+
+<a name="paper-figures"></a>
+
+## Learning regional correspondence
 
 <p align="center">
-  <a href="assets/figures/graphical-abstract.pdf"><img src="assets/gallery/graphical-abstract.webp" width="38%" alt="Figure 1. Graphical abstract of correspondence-conditioned regional contrast."></a><a href="assets/figures/architecture.pdf"><img src="assets/gallery/architecture.webp" width="62%" alt="Figure 2. Dual-stream fusion backbone and training-only regional contrastive objectives."></a>
+  <a href="assets/figures/graphical-abstract.pdf"><img src="assets/gallery/graphical-abstract.webp" width="37%" alt="How the model selects regional positives and negatives."></a>
+  <a href="assets/figures/architecture.pdf"><img src="assets/gallery/architecture.webp" width="61%" alt="Fusion backbone and training-only regional contrastive objectives."></a>
 </p>
-<p align="center">
-  <a href="assets/figures/visual-comparison.pdf"><img src="assets/gallery/fusion-results.webp" width="100%" alt="Figure 3. Each dataset has one row with paired source views and seven fusion methods, with STRC-Fuse at the right."></a>
-</p>
+
+## Qualitative results
+
+[![Each row shows a different dataset, from the paired source views to STRC-Fuse at the far right.](assets/gallery/fusion-results.webp)](assets/figures/visual-comparison.pdf)
 
 ## Quick start
 
