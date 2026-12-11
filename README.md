@@ -24,13 +24,30 @@ STRC-Fuse learns from regions that match in both directions across frames. Only 
 
 **Player outlines at the crossing** · `photo-0310-53`
 
-Follow the gray-shirted player’s arm as he crosses in front. Both close-ups show the boxed region at the same instant.
+Select a method to compare the gray-shirted player’s arm as he crosses in front. The left panel shows the scene. The center and right panels show the same boxed region for the selected method and STRC-Fuse.
 
-[![Synchronized views beginning at 2.93 seconds: full scene, VideoFusion crop and STRC-Fuse crop. Open the interactive player to change methods.](assets/readme/comparison.webp)](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion)
+<details name="strc-crossing">
+<summary><strong>TemCoCo vs. STRC-Fuse</strong></summary>
 
-**[Open interactive player ↗](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion)** &nbsp;·&nbsp; [TemCoCo](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#temcoco) · [VideoFusion](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#videofusion) · [MAVFusion](https://raw.githack.com/ixilai/STRC-Fuse/master/assets/readme/video-comparison.html#mavfusion)
+<img src="assets/readme/comparison-temcoco.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: TemCoCo crop. Right: STRC-Fuse crop.">
 
-[▶ Play the full video](assets/video/photo-0310-53.mp4) · [Download the offline demo (ZIP)](assets/readme/interactive-demo.zip?raw=1)
+</details>
+
+<details name="strc-crossing">
+<summary><strong>MAVFusion vs. STRC-Fuse</strong></summary>
+
+<img src="assets/readme/comparison-mavfusion.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: MAVFusion crop. Right: STRC-Fuse crop.">
+
+</details>
+
+<details name="strc-crossing" open>
+<summary><strong>VideoFusion vs. STRC-Fuse</strong></summary>
+
+<img src="assets/readme/comparison.webp" width="100%" alt="Synchronized comparison starting at 2.93 seconds. Left: full scene. Center: VideoFusion crop. Right: STRC-Fuse crop.">
+
+</details>
+
+[▶ Play the full video](assets/video/photo-0310-53.mp4) · [Download the offline player (ZIP)](assets/readme/interactive-demo.zip?raw=1)
 
 <a name="paper-figures"></a>
 
